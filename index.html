@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estuda+</title>
+  <meta name="description" content="Estuda+: timer Pomodoro, flashcards, quizzes e resumos. Tudo salvo no seu navegador.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c6cff'/%3E%3Cstop offset='1' stop-color='%23b388ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 43V21h9c6 0 9 3 9 8s-3 8-9 8h-4v6h-5Zm5-11h4c3 0 4-1 4-3s-1-3-4-3h-4v6Z' fill='white'/%3E%3Cpath d='M40 24h5v8h8v-8h5v16h-5v-7h-8v7h-5V24Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <div class="bg-orb orb-c" aria-hidden="true"></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#home" data-nav="home" aria-label="Estuda+, ir para o início">
+        <span class="brand-mark" data-icon="book" aria-hidden="true"></span>
+        <span class="brand-name">Estuda<span>+</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-item is-active" type="button" data-nav="home">
+          <span data-icon="home"></span><span>Início</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="timer">
+          <span data-icon="timer"></span><span>Timer</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="flashcards">
+          <span data-icon="layers"></span><span>Flashcards</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="quiz">
+          <span data-icon="quiz"></span><span>Quiz</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="notes">
+          <span data-icon="notes"></span><span>Resumos</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="sidebar-spark" data-icon="sparkles" aria-hidden="true"></span>
+        <p>Constância vale mais que maratona. Um pouquinho por dia já muda tudo.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="areaToggle" type="button" aria-label="Trocar área">
+          <span data-icon="user"></span>
+          <span class="theme-label" id="areaToggleLabel">Área do aluno(a)</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">
+          <span data-icon="moon"></span>
+          <span class="theme-label">Tema escuro</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="eyebrow area-eyebrow"><button id="areaPill" class="area-pill" type="button">Área do professor(a)</button> · <span id="todayLabel"></span> · <button id="themeToggleText" class="text-toggle" type="button">Tema claro</button></span>
+          <h1 id="pageTitle">Início</h1>
+        </div>
+      </header>
+
+      <!-- ==================== INÍCIO ==================== -->
+      <section class="view is-active" id="view-home" data-view="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="pill"><span data-icon="sparkles"></span> Seu espaço de foco</span>
+            <h2>Bora estudar?</h2>
+            <p>Organize o foco, revise o que importa e teste o que já aprendeu. Tudo em um lugar só — e salvo no seu navegador.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-goto="timer">
+                <span data-icon="play"></span> Iniciar foco
+              </button>
+              <button class="btn btn-ghost" type="button" data-goto="flashcards">
+                Revisar cartões
+              </button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-glow"></div>
+            <div class="float-card float-a"><span class="float-emoji">📚</span><span>Resumos</span></div>
+            <div class="float-card float-b"><span class="float-emoji">🧠</span><span>Flashcards</span></div>
+            <div class="float-card float-c"><span class="float-emoji">⏱️</span><span>Foco</span></div>
+            <div class="float-dot dot-a"></div>
+            <div class="float-dot dot-b"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon tint-violet" data-icon="clock"></span>
+            <div class="stat-body">
+              <span class="stat-label">Tempo hoje</span>
+              <strong class="stat-value" id="statFocus">0 min</strong>
+              <span class="stat-sub" id="statFocusSub">Meta: 2h</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon tint-peach" data-icon="flame"></span>
+            <div class="stat-body">
+              <span class="stat-label">Sequência</span>
+              <strong class="stat-value" id="statStreak">0 dias</strong>
+              <span class="stat-sub" id="statStreakSub">Comece hoje</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon tint-mint" data-icon="layers"></span>
+            <div class="stat-body">
+              <span class="stat-label">Revisões hoje</span>
+              <strong class="stat-value" id="statReviews">0</strong>
+              <span class="stat-sub" id="statReviewsSub">cartões revisados</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon tint-yellow" data-icon="quiz"></span>
+            <div class="stat-body">
+              <span class="stat-label">Quizzes hoje</span>
+              <strong class="stat-value" id="statQuiz">0</strong>
+              <span class="stat-sub" id="statQuizSub">teste seus conhecimentos</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="home-grid">
+          <article class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>Últimos 7 dias</h3>
+                <p class="muted">Minutos de foco por dia</p>
+              </div>
+              <span class="pill pill-soft" id="chartGoalPill">Meta 120 min</span>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart" id="weekChart" aria-label="Gráfico de minutos estudados nos últimos 7 dias"></div>
+              <div class="chart-goal-line" id="chartGoalLine" aria-hidden="true"><span>meta</span></div>
+            </div>
+          </article>
+
+          <article class="card goal-card">
+            <div class="card-head">
+              <div>
+                <h3>Meta diária</h3>
+                <p class="muted">Um passo de cada vez</p>
+              </div>
+            </div>
+            <div class="goal-ring">
+              <svg viewBox="0 0 140 140" role="img" aria-label="Progresso da meta diária">
+                <defs>
+                  <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--accent)"/>
+                    <stop offset="1" stop-color="var(--accent-2)"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="70" cy="70" r="56"/>
+                <circle class="ring-fill" id="goalRing" cx="70" cy="70" r="56" stroke="url(#goalGrad)" stroke-dasharray="351.86" stroke-dashoffset="351.86"/>
+              </svg>
+              <div class="goal-ring-label">
+                <strong id="goalPercent">0%</strong>
+                <span>da meta</span>
+              </div>
+            </div>
+            <p class="goal-summary" id="goalSummary">0 min de 120 min</p>
+            <button class="btn btn-soft btn-block owner-only" type="button" data-goto="timer">Ajustar meta</button>
+          </article>
+        </div>
+
+        <div class="home-grid home-grid-bottom">
+          <article class="card due-card">
+            <div class="due-icon" data-icon="layers" aria-hidden="true"></div>
+            <div class="due-copy">
+              <span class="eyebrow">Revisão espaçada</span>
+              <h3 id="dueTitle">Tudo em dia por aqui</h3>
+              <p class="muted" id="dueText">Crie cartões e volte amanhã para fixar o conteúdo.</p>
+            </div>
+            <button class="btn btn-primary" type="button" id="dueBtn">Ver baralhos</button>
+          </article>
+
+          <article class="card data-card owner-only">
+            <div class="card-head">
+              <div>
+                <h3>Seus dados</h3>
+                <p class="muted">Ficam salvos só neste navegador</p>
+              </div>
+            </div>
+            <div class="data-actions">
+              <button class="btn btn-soft btn-sm" type="button" id="exportBtn"><span data-icon="download"></span> Backup</button>
+              <button class="btn btn-soft btn-sm" type="button" id="importBtn"><span data-icon="upload"></span> Restaurar</button>
+              <button class="btn btn-ghost btn-sm danger-text" type="button" id="resetBtn"><span data-icon="trash"></span> Zerar</button>
+            </div>
+            <div class="pin-row">
+              <button class="btn btn-soft btn-sm" type="button" id="createPinBtn"><span data-icon="lock"></span> Criar senha</button>
+              <span class="hint" id="pinHint">Crie uma senha de 4 a 8 dígitos para proteger sua área. Só pode ser criada uma vez.</span>
+            </div>
+            <input type="file" id="importInput" accept="application/json,.json" hidden>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TIMER ==================== -->
+      <section class="view" id="view-timer" data-view="timer">
+        <div class="timer-layout">
+          <article class="card timer-card">
+            <div class="mode-switch" role="tablist" aria-label="Modo do timer">
+              <button class="mode-btn is-active" type="button" data-mode="focus" role="tab" aria-selected="true">Foco</button>
+              <button class="mode-btn" type="button" data-mode="short" role="tab" aria-selected="false">Pausa curta</button>
+              <button class="mode-btn" type="button" data-mode="long" role="tab" aria-selected="false">Pausa longa</button>
+            </div>
+
+            <div class="timer-dial">
+              <svg viewBox="0 0 260 260" aria-hidden="true">
+                <defs>
+                  <linearGradient id="timerGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--accent)"/>
+                    <stop offset="1" stop-color="var(--accent-2)"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="130" cy="130" r="112"/>
+                <circle class="ring-fill timer-ring" id="timerDial" cx="130" cy="130" r="112" stroke="url(#timerGrad)" stroke-dasharray="703.72" stroke-dashoffset="0"/>
+              </svg>
+              <div class="timer-readout">
+                <span class="timer-time" id="timerTime">25:00</span>
+                <span class="timer-caption" id="timerCaption">Hora de focar</span>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button class="icon-btn icon-btn-lg" type="button" id="timerReset" aria-label="Reiniciar timer" title="Reiniciar">
+                <span data-icon="rotate"></span>
+              </button>
+              <button class="btn btn-primary btn-lg" type="button" id="timerStart">
+                <span data-icon="play" id="timerStartIcon"></span>
+                <span id="timerStartLabel">Começar</span>
+              </button>
+              <button class="icon-btn icon-btn-lg" type="button" id="timerSkip" aria-label="Pular etapa" title="Pular">
+                <span data-icon="skip"></span>
+              </button>
+            </div>
+
+            <div class="session-row">
+              <div class="session-dots" id="sessionDots" aria-label="Ciclos concluídos hoje"></div>
+              <span class="muted" id="cycleLabel">0 de 4 ciclos hoje</span>
+            </div>
+          </article>
+
+          <div class="timer-side">
+            <article class="card owner-only">
+              <div class="card-head">
+                <div>
+                  <h3>Configurações</h3>
+                  <p class="muted">Do seu jeito</p>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <label class="field">
+                  <span>Foco (min)</span>
+                  <input class="input" type="number" id="cfgFocus" min="1" max="180" inputmode="numeric">
+                </label>
+                <label class="field">
+                  <span>Pausa curta</span>
+                  <input class="input" type="number" id="cfgShort" min="1" max="60" inputmode="numeric">
+                </label>
+                <label class="field">
+                  <span>Pausa longa</span>
+                  <input class="input" type="number" id="cfgLong" min="1" max="90" inputmode="numeric">
+                </label>
+                <label class="field">
+                  <span>Meta diária (min)</span>
+                  <input class="input" type="number" id="cfgGoal" min="5" max="720" inputmode="numeric">
+                </label>
+              </div>
+              <p class="hint">As mudanças valem para o próximo ciclo.</p>
+            </article>
+
+            <article class="card today-card">
+              <div class="card-head">
+                <div>
+                  <h3>Hoje</h3>
+                  <p class="muted">Seu progresso do dia</p>
+                </div>
+                <span class="today-badge" id="timerTodayBadge">0%</span>
+              </div>
+              <p class="today-time" id="timerToday">0 min</p>
+              <div class="progress"><span id="timerTodayBar" style="width:0%"></span></div>
+              <p class="hint" id="timerTodayHint">0 de 120 min da meta</p>
+              <div class="today-split">
+                <div><strong id="timerSessions">0</strong><span>ciclos</span></div>
+                <div><strong id="timerCardsToday">0</strong><span>revisões</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FLASHCARDS ==================== -->
+      <section class="view" id="view-flashcards" data-view="flashcards">
+        <div class="section-head">
+          <div>
+            <h2>Flashcards</h2>
+            <p class="muted">Revise na hora certa e fixe de verdade.</p>
+          </div>
+          <button class="btn btn-primary owner-only" type="button" id="newDeckBtn"><span data-icon="plus"></span> Novo baralho</button>
+        </div>
+
+        <div class="flash-layout">
+          <aside class="card deck-list-card">
+            <div class="card-head">
+              <h3>Baralhos</h3>
+              <span class="count-pill" id="deckCount">0</span>
+            </div>
+            <div class="deck-list" id="deckList"></div>
+          </aside>
+
+          <div class="card deck-panel" id="deckPanel"></div>
+        </div>
+      </section>
+
+      <!-- ==================== QUIZ ==================== -->
+      <section class="view" id="view-quiz" data-view="quiz">
+        <div class="section-head">
+          <div>
+            <h2>Quiz</h2>
+            <p class="muted">Teste-se: lembrar é diferente de reconhecer.</p>
+          </div>
+          <button class="btn btn-primary owner-only" type="button" id="newQuizBtn"><span data-icon="plus"></span> Criar quiz</button>
+        </div>
+        <div id="quizContent"></div>
+      </section>
+
+      <!-- ==================== RESUMOS ==================== -->
+      <section class="view" id="view-notes" data-view="notes">
+        <div class="section-head">
+          <div>
+            <h2>Resumos</h2>
+            <p class="muted">Escreva com suas palavras — é assim que fixa.</p>
+          </div>
+          <button class="btn btn-primary owner-only" type="button" id="newNoteBtn"><span data-icon="plus"></span> Novo resumo</button>
+        </div>
+
+        <div class="notes-layout">
+          <aside class="card notes-list-card">
+            <div class="search-box">
+              <span data-icon="search" aria-hidden="true"></span>
+              <input type="search" id="noteSearch" placeholder="Buscar resumo..." aria-label="Buscar resumo">
+            </div>
+            <div class="note-list" id="noteList"></div>
+          </aside>
+          <article class="card note-editor-card" id="noteEditor"></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" data-area-modal="false">
+      <header class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" type="button" id="modalClose" aria-label="Fechar"><span data-icon="x"></span></button>
+      </header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-footer" id="modalFooter"></footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Este site precisa de JavaScript ativado para funcionar.</div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
