@@ -2,7 +2,13 @@
 
 Um site de estudos em página única, em português, com timer Pomodoro, flashcards com revisão espaçada, quizzes e resumos. Tudo fica salvo no próprio navegador — não precisa de conta, servidor nem internet (depois de aberto).
 
-## Como abrir
+## Site online
+
+**https://be22pn2.github.io/estuda-mais/**
+
+O código está em https://github.com/be22pn2/estuda-mais e é publicado com GitHub Pages a partir da branch `main`.
+
+## Como abrir localmente
 
 Dê um duplo clique em `index.html`.
 
@@ -24,7 +30,7 @@ npx serve .
 - **Flashcards** — baralhos e cartões (frente/verso), sessão de estudo com virada do cartão e avaliação "Errei/Acertei". A revisão espaçada agenda cada cartão para o melhor momento (caixas de 0 a 6: hoje, amanhã, 3, 7, 14, 30 e 60 dias).
 - **Quiz** — crie quizzes com 4 alternativas por pergunta, faça tentativas, veja o resultado com revisão das respostas e o melhor aproveitamento.
 - **Resumos** — lista com busca, título, matéria e editor com salvamento automático e contador de palavras.
-- **Duas áreas separadas** — na **área do professor(a)** você configura baralhos, quizzes, resumos, timer, meta e backup; na **área do aluno(a)** só aparece o que é para estudar (os botões de edição ficam escondidos e os resumos ficam em modo leitura). A troca fica no rodapé da barra lateral (no celular, no topo). Em **Início → Seus dados → Criar senha**, você protege a área do professor(a) com uma senha de 4 a 8 dígitos. A senha **só pode ser criada uma vez** e fica salva apenas neste navegador; depois de criada, o botão desaparece.
+- **Duas áreas separadas** — na **área do professor(a)** você configura baralhos, quizzes, resumos, timer, meta e backup; na **área do aluno(a)** só aparece o que é para estudar (os botões de edição ficam escondidos e os resumos ficam em modo leitura). A troca fica no rodapé da barra lateral ou no selo do topo (no celular). Em **Início → Seus dados → Criar senha**, você protege a área do professor(a) com uma senha de 4 a 8 dígitos. A senha **só pode ser criada uma vez** e fica salva apenas neste navegador; depois de criada, o botão desaparece.
 - **Extras** — tema claro/escuro, layout responsivo (barra inferior no celular), atalhos de teclado no estudo (`Espaço`, `←`, `→`), backup/restauração em JSON e opção de zerar tudo.
 
 ## Atalhos nos flashcards
